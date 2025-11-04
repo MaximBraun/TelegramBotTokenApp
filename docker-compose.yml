@@ -1,0 +1,35 @@
+services:
+  # Telegram бот
+  bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: telegram-bot
+    restart: unless-stopped
+    environment:
+      # Telegram Bot Token
+      BOT_TOKEN: ${BOT_TOKEN}
+      
+      # MySQL настройки (подключение к внешнему MySQL серверу)
+      MYSQL_HOST: ${MYSQL_HOST:-localhost}
+      MYSQL_PORT: ${MYSQL_PORT:-3306}
+      MYSQL_USER: ${MYSQL_USER:-bot_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-bot_password}
+      MYSQL_DB: ${MYSQL_DB:-telegram_bot}
+      MYSQL_POOL_SIZE: ${MYSQL_POOL_SIZE:-10}
+      
+      # SQLite настройки
+      SQLITE_BOT_DB_PATH: /app/data/bot.db
+      
+      # Security настройки
+      ADMIN_CHAT_IDS: ${ADMIN_CHAT_IDS:-}
+      ALLOWED_CHAT_IDS: ${ALLOWED_CHAT_IDS:-}
+    volumes:
+      - bot_data:/app/data
+    network_mode: "host"
+    command: ["sh", "-lc", "poetry run alembic upgrade head && poetry run python -m app.main"]
+
+volumes:
+  bot_data:
+    driver: local
+

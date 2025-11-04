@@ -1,0 +1,38 @@
+[project]
+name = "telegram-bot-token"
+version = "0.1.0"
+description = "Telegram bot for managing tokens"
+authors = [
+    {name = "Максим Браун",email = "sharov_1999@list.ru"}
+]
+license = {text = "MIT"}
+readme = "README.md"
+requires-python = ">=3.12,<4.0"
+dependencies = [
+    "aiogram (>=3.22.0,<4.0.0)",
+    "sqlalchemy (>=2.0.44,<3.0.0)",
+    "aiomysql (>=0.3.2,<0.4.0)",
+    "pydantic-settings (>=2.11.0,<3.0.0)",
+    "alembic (>=1.17.1,<2.0.0)",
+    "aiosqlite (>=0.21.0,<0.22.0)",
+    "cryptography (>=46.0.3,<47.0.0)"
+]
+
+
+[tool.poetry]
+packages = [{ include = "app" }]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "ruff (>=0.14.3,<0.15.0)",
+    "black (>=25.9.0,<26.0.0)",
+    "isort (>=7.0.0,<8.0.0)",
+    "mypy (>=1.18.2,<2.0.0)",
+    "pytest (>=8.0.0,<9.0.0)",
+    "pytest-asyncio (>=0.23.0,<0.24.0)",
+    "pytest-mock (>=3.12.0,<4.0.0)",
+]
